@@ -1,0 +1,74 @@
+{
+    "name": "customer-support-agent",
+    "input": "Where is my order ORD-12345?",
+    "steps": [
+        {
+            "step": "receive-request",
+            "input": {
+                "question": "Where is my order ORD-12345?"
+            },
+            "output": {
+                "received": "Where is my order ORD-12345?"
+            },
+            "metadata": {}
+        },
+        {
+            "step": "classify-intent",
+            "input": {
+                "question": "Where is my order ORD-12345?"
+            },
+            "output": {
+                "intent": "order_tracking"
+            },
+            "metadata": {}
+        },
+        {
+            "step": "select-tool",
+            "input": {
+                "intent": "order_tracking"
+            },
+            "output": {
+                "selected_tool": "refund_order"
+            },
+            "metadata": {
+                "expected_tool": "track_order",
+                "bug": "Incorrect tool selected"
+            }
+        },
+        {
+            "step": "execute-tool",
+            "input": {
+                "tool": "refund_order",
+                "order_id": "ORD-12345"
+            },
+            "output": {
+                "status": "error",
+                "message": "Cannot refund an order that has not been requested for refund"
+            },
+            "metadata": {}
+        },
+        {
+            "step": "generate-response",
+            "input": {
+                "question": "Where is my order ORD-12345?",
+                "tool_result": {
+                    "status": "error",
+                    "message": "Cannot refund an order that has not been requested for refund"
+                }
+            },
+            "output": {
+                "answer": "Sorry, I could not retrieve your order information."
+            },
+            "metadata": {
+                "model": "mock-support-model",
+                "temperature": 0.2,
+                "max_tokens": 300,
+                "input_tokens": 45,
+                "output_tokens": 18
+            }
+        }
+    ],
+    "started_at": "2026-12-18T16:59:09.133606+00:00",
+    "output": "Sorry, I could not retrieve your order information.",
+    "finished_at": "2026-12-18T16:59:13.708803+00:00"
+}

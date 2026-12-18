@@ -1,0 +1,10 @@
+services:
+  agent:
+    build: .
+    container_name: langfuse-agent
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./exports:/app/exports
